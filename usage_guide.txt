@@ -1,0 +1,166 @@
+========================================
+Alexa x Local LLM Integration System
+Quick Start Guide
+========================================
+
+■ Created bat files
+
+1. start_alexa_llm.bat
+   → Normal startup (when Ollama is already running)
+
+2. start_alexa_llm_full.bat ★Recommended
+   → Full startup (auto-starts Ollama)
+
+3. stop_alexa_llm.bat
+   → Stop all servers
+
+4. check_ngrok_url.bat
+   → Check current ngrok URL
+
+
+========================================
+■ Basic Usage
+========================================
+
+【First Time Startup】
+
+1. Double-click start_alexa_llm_full.bat
+
+2. Three windows will open:
+   - Ollama Server
+   - Alexa Flask Server
+   - ngrok Tunnel
+
+3. Double-click check_ngrok_url.bat to check the URL
+
+4. If URL is different from last time:
+   → Update endpoint in Alexa Developer Console
+   → https://developer.amazon.com/alexa/console/ask
+   → Left menu "Endpoint"
+   → Enter new URL/alexa in Default Region
+   → Click Save
+
+5. Talk to Alexa:
+   "Alexa, open my assistant"
+
+
+【Subsequent Startups】
+
+1. Double-click start_alexa_llm_full.bat
+
+2. Check URL with check_ngrok_url.bat
+
+3. If URL changed, update in Alexa Developer Console
+
+4. Talk to Alexa
+
+
+【To Stop】
+
+Double-click stop_alexa_llm.bat
+(Or manually close the open windows)
+
+
+========================================
+■ Troubleshooting
+========================================
+
+【Problem 1】Alexa says "Sorry, I can't help"
+
+Cause: Endpoint setting is wrong or server is not running
+
+Solution:
+1. Check current URL with check_ngrok_url.bat
+2. Verify endpoint setting in Alexa Developer Console
+3. Confirm server is running (3 windows should be open)
+
+
+【Problem 2】ngrok URL is different from before
+
+Cause: ngrok free plan changes URL on each restart
+
+Solution:
+1. Check new URL with check_ngrok_url.bat
+2. Update endpoint in Alexa Developer Console
+
+
+【Problem 3】Response is slow or times out
+
+Cause: LLM model is too heavy
+
+Solution:
+1. Open .env file
+2. Check OLLAMA_MODEL=qwen3:8b
+3. To switch to a lighter model:
+   ollama pull llama3.2:3b
+   Change to OLLAMA_MODEL=llama3.2:3b in .env
+
+
+【Problem 4】Ollama won't start
+
+Solution:
+1. Open Command Prompt
+2. Run ollama serve manually
+3. Without closing that window, run start_alexa_llm.bat
+
+
+========================================
+■ Useful Features
+========================================
+
+【Q&A】
+- "What's the weather today?"
+- "Recommend a movie"
+- "Tell me something interesting"
+- "Tell me a joke"
+
+【IoT Device Control (Simulation)】
+- "Turn on the light"
+- "Turn on the air conditioner"
+- "Turn on the TV"
+
+【Daily Conversation】
+- "Good morning"
+- "Hello"
+- "Thank you"
+
+
+========================================
+■ Configuration File
+========================================
+
+You can change settings in .env file:
+
+- OLLAMA_MODEL: LLM model to use
+- OLLAMA_TIMEOUT: Timeout in seconds
+- OLLAMA_MAX_TOKENS: Maximum token count
+- LOG_LEVEL: Log level (INFO, DEBUG, ERROR)
+
+
+========================================
+■ Important Notes
+========================================
+
+1. After restarting PC, always run start_alexa_llm_full.bat
+
+2. Don't close the open windows while using the server
+
+3. ngrok free plan changes URL every time
+   → Fixed URL available with paid plan ($8/month)
+
+4. Security:
+   - This is for development environment. Don't use in production
+   - Don't share ngrok URL with others
+
+
+========================================
+■ Support
+========================================
+
+If problems occur:
+1. Check server logs (output in open windows)
+2. Check URL with check_ngrok_url.bat
+3. Verify endpoint settings in Alexa Developer Console
+
+
+========================================

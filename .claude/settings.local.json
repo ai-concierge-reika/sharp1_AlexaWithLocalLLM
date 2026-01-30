@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(del \"モデル切替ガイド.txt\")",
+      "Bash(del:*)",
+      "Bash(python rebuild_bat_files.py:*)"
+    ]
+  }
+}

@@ -1,0 +1,47 @@
+[Unit]
+Description=Alexa Local LLM Integration Server
+Documentation=https://github.com/yourname/alexa-llm
+After=network.target network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+
+# ユーザー名を実際のユーザー名に置き換えてください
+User=YOUR_USERNAME
+Group=YOUR_USERNAME
+
+# 作業ディレクトリ（alexa_update のパス）
+WorkingDirectory=/path/to/alexa_update
+
+# Python 仮想環境のパス
+Environment="PATH=/path/to/alexa_update/venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+
+# 環境変数ファイルを読み込む（オプション）
+EnvironmentFile=/path/to/alexa_update/.env
+
+# サーバーの起動コマンド
+ExecStart=/path/to/alexa_update/venv/bin/python /path/to/alexa_update/alexa_skill_server.py
+
+# 自動再起動の設定
+Restart=always
+RestartSec=10
+
+# プロセスの制限（セキュリティ強化）
+# 必要に応じてコメントアウトを解除
+# NoNewPrivileges=true
+# PrivateTmp=true
+# ProtectSystem=strict
+# ProtectHome=read-only
+# ReadWritePaths=/path/to/alexa_update
+
+# ログ設定
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=alexa-llm
+
+# プロセス終了時のタイムアウト
+TimeoutStopSec=30
+
+[Install]
+WantedBy=multi-user.target

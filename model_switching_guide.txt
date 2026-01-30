@@ -1,0 +1,101 @@
+========================================
+Guide to Switching to Faster Models
+========================================
+
+Current model: qwen3:8b (5.2GB)
+
+If timeouts occur frequently, you can switch to a lighter model.
+
+
+========================================
+■ Recommended Models (Light → Heavy)
+========================================
+
+【Ultra-Light, Ultra-Fast】
+Model: llama3.2:3b
+Size: ~2GB
+Features: Fastest response, almost no timeouts
+Install: ollama pull llama3.2:3b
+
+
+【Light, Fast】
+Model: phi3:mini
+Size: ~2.3GB
+Features: Fast and smart, developed by Microsoft
+Install: ollama pull phi3:mini
+
+
+【Currently Used】
+Model: qwen3:8b
+Size: ~5.2GB
+Features: Balanced
+
+
+【High Performance, Slightly Slower】
+Model: gemma3:12b
+Size: ~8.1GB
+Features: High quality but slower response
+
+
+========================================
+■ Model Switching Steps
+========================================
+
+1. Download the model
+   Open Command Prompt:
+
+   ollama pull llama3.2:3b
+
+   or
+
+   ollama pull phi3:mini
+
+
+2. Edit .env file
+   Open C:\Users\reika\product\alexa_update\.env:
+
+   OLLAMA_MODEL=llama3.2:3b
+
+   or
+
+   OLLAMA_MODEL=phi3:mini
+
+
+3. Restart the server
+
+   Run stop_alexa_llm.bat
+   Run start_alexa_llm_full.bat
+
+
+4. Test with Alexa
+
+   "Alexa, open my assistant"
+
+
+========================================
+■ Model Comparison Table
+========================================
+
+Model          Size    Speed   Quality   Recommended Use
+-----------------------------------------------
+llama3.2:3b    2GB     ★★★★★  ★★★     Priority: Ultra-fast response
+phi3:mini      2.3GB   ★★★★★  ★★★★    Priority: Balance
+qwen3:8b       5.2GB   ★★★★   ★★★★    Currently used
+gemma3:12b     8.1GB   ★★★    ★★★★★   Priority: Quality
+
+
+========================================
+■ Recommended Settings
+========================================
+
+【If timeouts occur frequently】
+→ Switch to llama3.2:3b
+
+【Balance of quality and speed】
+→ Switch to phi3:mini (recommended)
+
+【Keep current (quality priority)】
+→ Keep qwen3:8b (improve with .env settings only)
+
+
+========================================

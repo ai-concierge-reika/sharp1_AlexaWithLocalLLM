@@ -1,0 +1,91 @@
+{
+  "interactionModel": {
+    "languageModel": {
+      "invocationName": "サクラ",
+      "intents": [
+        {
+          "name": "TalkIntent",
+          "slots": [
+            {
+              "name": "query",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "{query} について",
+            "{query} を教えて",
+            "{query} について教えて",
+            "{query} はどう",
+            "{query} を調べて",
+            "{query} って何",
+            "{query} は",
+            "教えて {query}",
+            "聞きたい {query}",
+            "知りたい {query}"
+          ]
+        },
+        {
+          "name": "AMAZON.HelpIntent",
+          "samples": [
+            "ヘルプ",
+            "使い方を教えて",
+            "何ができるの",
+            "できることは"
+          ]
+        },
+        {
+          "name": "AMAZON.CancelIntent",
+          "samples": [
+            "キャンセル",
+            "やめて",
+            "中止"
+          ]
+        },
+        {
+          "name": "AMAZON.StopIntent",
+          "samples": [
+            "ストップ",
+            "停止",
+            "終了",
+            "やめる"
+          ]
+        },
+        {
+          "name": "AMAZON.NavigateHomeIntent",
+          "samples": []
+        }
+      ],
+      "types": []
+    },
+    "dialog": {
+      "intents": [
+        {
+          "name": "TalkIntent",
+          "confirmationRequired": false,
+          "prompts": {},
+          "slots": [
+            {
+              "name": "query",
+              "type": "AMAZON.SearchQuery",
+              "confirmationRequired": false,
+              "elicitationRequired": false,
+              "prompts": {}
+            }
+          ]
+        }
+      ],
+      "delegationStrategy": "ALWAYS"
+    },
+    "prompts": [
+      {
+        "id": "Slot.Validation.123456789.987654321.123456",
+        "variations": [
+          {
+            "type": "PlainText",
+            "value": "もう一度言ってください。"
+          }
+        ]
+      }
+    ]
+  }
+}
